@@ -10,7 +10,6 @@ export const Route = createFileRoute("/app/pengaturan")({
       <p className="text-xs text-muted-foreground">Atur preferensi sekolah Anda.</p>
       <div className="mt-5 space-y-3 rounded-2xl border border-border bg-card p-5">
         {[
-          ["Tampilkan iklan ringan", true],
           ["Notifikasi transaksi ke wali murid", true],
           ["Wajibkan ganti password berkala", false],
         ].map(([t, v]) => (
