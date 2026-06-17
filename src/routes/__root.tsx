@@ -78,14 +78,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "TabunganKu — Rekap tabungan siswa jadi lebih mudah" },
+      { name: "description", content: "Aplikasi gratis untuk mencatat tabungan siswa, melihat saldo, dan membagikan informasi ke wali murid." },
+      { name: "author", content: "TabunganKu" },
+      { property: "og:title", content: "TabunganKu" },
+      { property: "og:description", content: "Rekap tabungan siswa jadi lebih mudah." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
