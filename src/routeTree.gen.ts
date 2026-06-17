@@ -14,15 +14,25 @@ import { Route as PilihAksesRouteImport } from './routes/pilih-akses'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppWaliMuridRouteImport } from './routes/app.wali-murid'
 import { Route as AppStatistikRouteImport } from './routes/app.statistik'
+import { Route as AppSiswaGuruRouteImport } from './routes/app.siswa-guru'
+import { Route as AppSiswaRouteImport } from './routes/app.siswa'
 import { Route as AppSekolahRouteImport } from './routes/app.sekolah'
+import { Route as AppRiwayatSayaRouteImport } from './routes/app.riwayat-saya'
+import { Route as AppRekapKelasRouteImport } from './routes/app.rekap-kelas'
 import { Route as AppProfilSekolahRouteImport } from './routes/app.profil-sekolah'
+import { Route as AppPengaturanRouteImport } from './routes/app.pengaturan'
 import { Route as AppKelasRouteImport } from './routes/app.kelas'
+import { Route as AppInputSetoranRouteImport } from './routes/app.input-setoran'
+import { Route as AppInputPenarikanRouteImport } from './routes/app.input-penarikan'
 import { Route as AppIklanRouteImport } from './routes/app.iklan'
 import { Route as AppGuruRouteImport } from './routes/app.guru'
+import { Route as AppExportRouteImport } from './routes/app.export'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
 import { Route as AppAssignGuruRouteImport } from './routes/app.assign-guru'
 import { Route as AppSekolahTambahRouteImport } from './routes/app.sekolah.tambah'
+import { Route as AppRiwayatIdRouteImport } from './routes/app.riwayat.$id'
 
 const UbahPasswordRoute = UbahPasswordRouteImport.update({
   id: '/ubah-password',
@@ -49,9 +59,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppWaliMuridRoute = AppWaliMuridRouteImport.update({
+  id: '/wali-murid',
+  path: '/wali-murid',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppStatistikRoute = AppStatistikRouteImport.update({
   id: '/statistik',
   path: '/statistik',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSiswaGuruRoute = AppSiswaGuruRouteImport.update({
+  id: '/siswa-guru',
+  path: '/siswa-guru',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSiswaRoute = AppSiswaRouteImport.update({
+  id: '/siswa',
+  path: '/siswa',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSekolahRoute = AppSekolahRouteImport.update({
@@ -59,14 +84,39 @@ const AppSekolahRoute = AppSekolahRouteImport.update({
   path: '/sekolah',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRiwayatSayaRoute = AppRiwayatSayaRouteImport.update({
+  id: '/riwayat-saya',
+  path: '/riwayat-saya',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRekapKelasRoute = AppRekapKelasRouteImport.update({
+  id: '/rekap-kelas',
+  path: '/rekap-kelas',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppProfilSekolahRoute = AppProfilSekolahRouteImport.update({
   id: '/profil-sekolah',
   path: '/profil-sekolah',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPengaturanRoute = AppPengaturanRouteImport.update({
+  id: '/pengaturan',
+  path: '/pengaturan',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppKelasRoute = AppKelasRouteImport.update({
   id: '/kelas',
   path: '/kelas',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppInputSetoranRoute = AppInputSetoranRouteImport.update({
+  id: '/input-setoran',
+  path: '/input-setoran',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppInputPenarikanRoute = AppInputPenarikanRouteImport.update({
+  id: '/input-penarikan',
+  path: '/input-penarikan',
   getParentRoute: () => AppRoute,
 } as any)
 const AppIklanRoute = AppIklanRouteImport.update({
@@ -77,6 +127,11 @@ const AppIklanRoute = AppIklanRouteImport.update({
 const AppGuruRoute = AppGuruRouteImport.update({
   id: '/guru',
   path: '/guru',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExportRoute = AppExportRouteImport.update({
+  id: '/export',
+  path: '/export',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDashboardRoute = AppDashboardRouteImport.update({
@@ -94,6 +149,11 @@ const AppSekolahTambahRoute = AppSekolahTambahRouteImport.update({
   path: '/tambah',
   getParentRoute: () => AppSekolahRoute,
 } as any)
+const AppRiwayatIdRoute = AppRiwayatIdRouteImport.update({
+  id: '/riwayat/$id',
+  path: '/riwayat/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -103,12 +163,22 @@ export interface FileRoutesByFullPath {
   '/ubah-password': typeof UbahPasswordRoute
   '/app/assign-guru': typeof AppAssignGuruRoute
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/export': typeof AppExportRoute
   '/app/guru': typeof AppGuruRoute
   '/app/iklan': typeof AppIklanRoute
+  '/app/input-penarikan': typeof AppInputPenarikanRoute
+  '/app/input-setoran': typeof AppInputSetoranRoute
   '/app/kelas': typeof AppKelasRoute
+  '/app/pengaturan': typeof AppPengaturanRoute
   '/app/profil-sekolah': typeof AppProfilSekolahRoute
+  '/app/rekap-kelas': typeof AppRekapKelasRoute
+  '/app/riwayat-saya': typeof AppRiwayatSayaRoute
   '/app/sekolah': typeof AppSekolahRouteWithChildren
+  '/app/siswa': typeof AppSiswaRoute
+  '/app/siswa-guru': typeof AppSiswaGuruRoute
   '/app/statistik': typeof AppStatistikRoute
+  '/app/wali-murid': typeof AppWaliMuridRoute
+  '/app/riwayat/$id': typeof AppRiwayatIdRoute
   '/app/sekolah/tambah': typeof AppSekolahTambahRoute
 }
 export interface FileRoutesByTo {
@@ -119,12 +189,22 @@ export interface FileRoutesByTo {
   '/ubah-password': typeof UbahPasswordRoute
   '/app/assign-guru': typeof AppAssignGuruRoute
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/export': typeof AppExportRoute
   '/app/guru': typeof AppGuruRoute
   '/app/iklan': typeof AppIklanRoute
+  '/app/input-penarikan': typeof AppInputPenarikanRoute
+  '/app/input-setoran': typeof AppInputSetoranRoute
   '/app/kelas': typeof AppKelasRoute
+  '/app/pengaturan': typeof AppPengaturanRoute
   '/app/profil-sekolah': typeof AppProfilSekolahRoute
+  '/app/rekap-kelas': typeof AppRekapKelasRoute
+  '/app/riwayat-saya': typeof AppRiwayatSayaRoute
   '/app/sekolah': typeof AppSekolahRouteWithChildren
+  '/app/siswa': typeof AppSiswaRoute
+  '/app/siswa-guru': typeof AppSiswaGuruRoute
   '/app/statistik': typeof AppStatistikRoute
+  '/app/wali-murid': typeof AppWaliMuridRoute
+  '/app/riwayat/$id': typeof AppRiwayatIdRoute
   '/app/sekolah/tambah': typeof AppSekolahTambahRoute
 }
 export interface FileRoutesById {
@@ -136,12 +216,22 @@ export interface FileRoutesById {
   '/ubah-password': typeof UbahPasswordRoute
   '/app/assign-guru': typeof AppAssignGuruRoute
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/export': typeof AppExportRoute
   '/app/guru': typeof AppGuruRoute
   '/app/iklan': typeof AppIklanRoute
+  '/app/input-penarikan': typeof AppInputPenarikanRoute
+  '/app/input-setoran': typeof AppInputSetoranRoute
   '/app/kelas': typeof AppKelasRoute
+  '/app/pengaturan': typeof AppPengaturanRoute
   '/app/profil-sekolah': typeof AppProfilSekolahRoute
+  '/app/rekap-kelas': typeof AppRekapKelasRoute
+  '/app/riwayat-saya': typeof AppRiwayatSayaRoute
   '/app/sekolah': typeof AppSekolahRouteWithChildren
+  '/app/siswa': typeof AppSiswaRoute
+  '/app/siswa-guru': typeof AppSiswaGuruRoute
   '/app/statistik': typeof AppStatistikRoute
+  '/app/wali-murid': typeof AppWaliMuridRoute
+  '/app/riwayat/$id': typeof AppRiwayatIdRoute
   '/app/sekolah/tambah': typeof AppSekolahTambahRoute
 }
 export interface FileRouteTypes {
@@ -154,12 +244,22 @@ export interface FileRouteTypes {
     | '/ubah-password'
     | '/app/assign-guru'
     | '/app/dashboard'
+    | '/app/export'
     | '/app/guru'
     | '/app/iklan'
+    | '/app/input-penarikan'
+    | '/app/input-setoran'
     | '/app/kelas'
+    | '/app/pengaturan'
     | '/app/profil-sekolah'
+    | '/app/rekap-kelas'
+    | '/app/riwayat-saya'
     | '/app/sekolah'
+    | '/app/siswa'
+    | '/app/siswa-guru'
     | '/app/statistik'
+    | '/app/wali-murid'
+    | '/app/riwayat/$id'
     | '/app/sekolah/tambah'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -170,12 +270,22 @@ export interface FileRouteTypes {
     | '/ubah-password'
     | '/app/assign-guru'
     | '/app/dashboard'
+    | '/app/export'
     | '/app/guru'
     | '/app/iklan'
+    | '/app/input-penarikan'
+    | '/app/input-setoran'
     | '/app/kelas'
+    | '/app/pengaturan'
     | '/app/profil-sekolah'
+    | '/app/rekap-kelas'
+    | '/app/riwayat-saya'
     | '/app/sekolah'
+    | '/app/siswa'
+    | '/app/siswa-guru'
     | '/app/statistik'
+    | '/app/wali-murid'
+    | '/app/riwayat/$id'
     | '/app/sekolah/tambah'
   id:
     | '__root__'
@@ -186,12 +296,22 @@ export interface FileRouteTypes {
     | '/ubah-password'
     | '/app/assign-guru'
     | '/app/dashboard'
+    | '/app/export'
     | '/app/guru'
     | '/app/iklan'
+    | '/app/input-penarikan'
+    | '/app/input-setoran'
     | '/app/kelas'
+    | '/app/pengaturan'
     | '/app/profil-sekolah'
+    | '/app/rekap-kelas'
+    | '/app/riwayat-saya'
     | '/app/sekolah'
+    | '/app/siswa'
+    | '/app/siswa-guru'
     | '/app/statistik'
+    | '/app/wali-murid'
+    | '/app/riwayat/$id'
     | '/app/sekolah/tambah'
   fileRoutesById: FileRoutesById
 }
@@ -240,11 +360,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/wali-murid': {
+      id: '/app/wali-murid'
+      path: '/wali-murid'
+      fullPath: '/app/wali-murid'
+      preLoaderRoute: typeof AppWaliMuridRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/statistik': {
       id: '/app/statistik'
       path: '/statistik'
       fullPath: '/app/statistik'
       preLoaderRoute: typeof AppStatistikRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/siswa-guru': {
+      id: '/app/siswa-guru'
+      path: '/siswa-guru'
+      fullPath: '/app/siswa-guru'
+      preLoaderRoute: typeof AppSiswaGuruRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/siswa': {
+      id: '/app/siswa'
+      path: '/siswa'
+      fullPath: '/app/siswa'
+      preLoaderRoute: typeof AppSiswaRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/sekolah': {
@@ -254,6 +395,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSekolahRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/riwayat-saya': {
+      id: '/app/riwayat-saya'
+      path: '/riwayat-saya'
+      fullPath: '/app/riwayat-saya'
+      preLoaderRoute: typeof AppRiwayatSayaRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/rekap-kelas': {
+      id: '/app/rekap-kelas'
+      path: '/rekap-kelas'
+      fullPath: '/app/rekap-kelas'
+      preLoaderRoute: typeof AppRekapKelasRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/profil-sekolah': {
       id: '/app/profil-sekolah'
       path: '/profil-sekolah'
@@ -261,11 +416,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProfilSekolahRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/pengaturan': {
+      id: '/app/pengaturan'
+      path: '/pengaturan'
+      fullPath: '/app/pengaturan'
+      preLoaderRoute: typeof AppPengaturanRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/kelas': {
       id: '/app/kelas'
       path: '/kelas'
       fullPath: '/app/kelas'
       preLoaderRoute: typeof AppKelasRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/input-setoran': {
+      id: '/app/input-setoran'
+      path: '/input-setoran'
+      fullPath: '/app/input-setoran'
+      preLoaderRoute: typeof AppInputSetoranRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/input-penarikan': {
+      id: '/app/input-penarikan'
+      path: '/input-penarikan'
+      fullPath: '/app/input-penarikan'
+      preLoaderRoute: typeof AppInputPenarikanRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/iklan': {
@@ -280,6 +456,13 @@ declare module '@tanstack/react-router' {
       path: '/guru'
       fullPath: '/app/guru'
       preLoaderRoute: typeof AppGuruRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/export': {
+      id: '/app/export'
+      path: '/export'
+      fullPath: '/app/export'
+      preLoaderRoute: typeof AppExportRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/dashboard': {
@@ -303,6 +486,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSekolahTambahRouteImport
       parentRoute: typeof AppSekolahRoute
     }
+    '/app/riwayat/$id': {
+      id: '/app/riwayat/$id'
+      path: '/riwayat/$id'
+      fullPath: '/app/riwayat/$id'
+      preLoaderRoute: typeof AppRiwayatIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -321,23 +511,43 @@ const AppSekolahRouteWithChildren = AppSekolahRoute._addFileChildren(
 interface AppRouteChildren {
   AppAssignGuruRoute: typeof AppAssignGuruRoute
   AppDashboardRoute: typeof AppDashboardRoute
+  AppExportRoute: typeof AppExportRoute
   AppGuruRoute: typeof AppGuruRoute
   AppIklanRoute: typeof AppIklanRoute
+  AppInputPenarikanRoute: typeof AppInputPenarikanRoute
+  AppInputSetoranRoute: typeof AppInputSetoranRoute
   AppKelasRoute: typeof AppKelasRoute
+  AppPengaturanRoute: typeof AppPengaturanRoute
   AppProfilSekolahRoute: typeof AppProfilSekolahRoute
+  AppRekapKelasRoute: typeof AppRekapKelasRoute
+  AppRiwayatSayaRoute: typeof AppRiwayatSayaRoute
   AppSekolahRoute: typeof AppSekolahRouteWithChildren
+  AppSiswaRoute: typeof AppSiswaRoute
+  AppSiswaGuruRoute: typeof AppSiswaGuruRoute
   AppStatistikRoute: typeof AppStatistikRoute
+  AppWaliMuridRoute: typeof AppWaliMuridRoute
+  AppRiwayatIdRoute: typeof AppRiwayatIdRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppAssignGuruRoute: AppAssignGuruRoute,
   AppDashboardRoute: AppDashboardRoute,
+  AppExportRoute: AppExportRoute,
   AppGuruRoute: AppGuruRoute,
   AppIklanRoute: AppIklanRoute,
+  AppInputPenarikanRoute: AppInputPenarikanRoute,
+  AppInputSetoranRoute: AppInputSetoranRoute,
   AppKelasRoute: AppKelasRoute,
+  AppPengaturanRoute: AppPengaturanRoute,
   AppProfilSekolahRoute: AppProfilSekolahRoute,
+  AppRekapKelasRoute: AppRekapKelasRoute,
+  AppRiwayatSayaRoute: AppRiwayatSayaRoute,
   AppSekolahRoute: AppSekolahRouteWithChildren,
+  AppSiswaRoute: AppSiswaRoute,
+  AppSiswaGuruRoute: AppSiswaGuruRoute,
   AppStatistikRoute: AppStatistikRoute,
+  AppWaliMuridRoute: AppWaliMuridRoute,
+  AppRiwayatIdRoute: AppRiwayatIdRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
