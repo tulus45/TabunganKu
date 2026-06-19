@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/DataTable";
 import { AdBanner } from "@/components/AdBanner";
-import { sekolahList, kelasList, siswaList, formatRupiah } from "@/lib/mock-data";
+import { sekolahList, kelasList, siswaList } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/app/sekolah")({
   head: () => ({ meta: [{ title: "Daftar Sekolah" }] }),
@@ -21,9 +21,35 @@ export const Route = createFileRoute("/app/sekolah")({
         columns={[
           { key: "n", header: "Nama Sekolah", render: (s) => <span className="font-medium">{s.nama}</span> },
           { key: "a", header: "Alamat", render: (s) => s.alamat },
-          { key: "k", header: "Kelas", render: (s) => kelasList.filter((k) => k.sekolahId === s.id).length },
-          { key: "sw", header: "Siswa", render: (s) => siswaList.filter((sw) => sw.sekolahId === s.id).length },
-          { key: "sl", header: "Total Saldo", render: (s) => formatRupiah(siswaList.filter((sw) => sw.sekolahId === s.id).reduce((a, b) => a + b.saldo, 0)) },
+          {
+            key: "sw",
+            header: "Jumlah Siswa per Kelas",
+            render: (s) => {
+              const kelas = kelasList.filter((k) => k.sekolahId === s.id);
+              if (kelas.length === 0) return <span className="text-muted-foreground">Belum ada kelas</span>;
+              const total = kelas.reduce(
+                (acc, k) => acc + siswaList.filter((sw) => sw.kelasId === k.id).length,
+                0,
+              );
+              return (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {kelas.map((k) => {
+                    const n = siswaList.filter((sw) => sw.kelasId === k.id).length;
+                    return (
+                      <span
+                        key={k.id}
+                        className="inline-flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs"
+                      >
+                        <span className="font-medium">{k.nama}</span>
+                        <span className="text-muted-foreground">{n}</span>
+                      </span>
+                    );
+                  })}
+                  <span className="ml-1 text-xs font-semibold">Total: {total}</span>
+                </div>
+              );
+            },
+          },
         ]}
       />
       <AdBanner />
