@@ -35,20 +35,23 @@ export const Route = createFileRoute("/app/sekolah")({
             { key: "n", header: "Nama Sekolah", render: (s) => <span className="font-medium">{s.nama}</span> },
             { key: "a", header: "Alamat", render: (s) => s.alamat },
             {
-              key: "sw",
-              header: "Jumlah Kelas & Siswa",
+              key: "kelas",
+              header: "Jumlah Kelas",
+              render: (s) => {
+                const n = kelasList.filter((k) => k.sekolahId === s.id).length;
+                return <span className="text-sm">{n}</span>;
+              },
+            },
+            {
+              key: "siswa",
+              header: "Jumlah Siswa",
               render: (s) => {
                 const kelas = kelasList.filter((k) => k.sekolahId === s.id);
-                if (kelas.length === 0) return <span className="text-muted-foreground">Belum ada kelas</span>;
                 const total = kelas.reduce(
                   (acc, k) => acc + siswaList.filter((sw) => sw.kelasId === k.id).length,
                   0,
                 );
-                return (
-                  <span className="text-sm">
-                    {kelas.length} Kelas, {total} Siswa
-                  </span>
-                );
+                return <span className="text-sm">{total}</span>;
               },
             },
             {
