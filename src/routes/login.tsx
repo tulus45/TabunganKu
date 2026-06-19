@@ -72,9 +72,18 @@ function LoginPage() {
             <span className="text-muted-foreground">Belum punya akun? Hubungi admin sekolah.</span>
           </div>
         </div>
-        <p className="mt-4 text-center text-[11px] text-muted-foreground">
-          Demo: <code className="rounded bg-muted px-1">{DEMO_HP}</code> / <code className="rounded bg-muted px-1">{DEMO_PASS}</code>
-        </p>
+        <div className="mt-3 space-y-2 text-center">
+          <button
+            type="button"
+            onClick={() => { setHp("08111111111"); setPw("demo123"); }}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+          >
+            Masuk sebagai Developer
+          </button>
+          <p className="text-[11px] text-muted-foreground">
+            Demo: <code className="rounded bg-muted px-1">{DEMO_HP}</code> / <code className="rounded bg-muted px-1">{DEMO_PASS}</code>
+          </p>
+        </div>
       </div>
     </div>
   );
