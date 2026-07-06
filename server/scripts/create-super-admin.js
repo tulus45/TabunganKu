@@ -80,16 +80,15 @@ function ensureDefaultSuperAdminSchool(now) {
 function ensureSuperAdminUser({ name, phone, password, now }) {
   const existingUser = get("SELECT * FROM users WHERE phone = ?", phone);
   if (existingUser) {
-    let reactivated = false;
-
-    if (!Number(existingUser.is_active ?? 0)) {
-      run("UPDATE users SET is_active = 1, updated_at = ? WHERE id = ?", now, existingUser.id);
-      reactivated = true;
-    }
+    run(
+      "UPDATE users SET password_hash = ?, is_active = 1, updated_at = ? WHERE id = ?",
+      hashPassword(password),
+      now,
+      existingUser.id,
+    );
 
     return {
-      action: reactivated ? "updated" : "existing",
-      passwordApplied: false,
+      action: "password_updated",
       user: get("SELECT * FROM users WHERE id = ?", existingUser.id),
     };
   }
@@ -108,7 +107,6 @@ function ensureSuperAdminUser({ name, phone, password, now }) {
 
   return {
     action: "created",
-    passwordApplied: true,
     user: get("SELECT * FROM users WHERE id = ?", userId),
   };
 }
@@ -173,6 +171,8 @@ function actionLabel(action) {
   switch (action) {
     case "created":
       return "dibuat";
+    case "password_updated":
+      return "sudah ada dan password diperbarui";
     case "updated":
       return "diaktifkan/diperbarui";
     case "existing":
@@ -226,12 +226,9 @@ try {
   console.log(`Nomor HP: ${result.userResult.user.phone}`);
   console.log(`Akses super_admin: ${actionLabel(result.accessResult.action)} (${result.accessResult.accessId})`);
   console.log(`School default: ${actionLabel(result.school.action)}`);
-
-  if (!result.userResult.passwordApplied) {
-    console.log("Password dari environment tidak diterapkan karena user dengan nomor HP tersebut sudah ada.");
-  }
 } catch (error) {
   console.error("Gagal membuat super admin pertama.");
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);
 }
+
