@@ -78,14 +78,17 @@ NODE_ENV=production
 CORS_ORIGIN=https://tabunganku.alus.my.id
 ```
 
-## 7. Jalankan migration dan seed
+## 7. Jalankan migration dan buat super admin pertama
 
 Dari root project:
 
 ```bash
 cd /var/www/tabunganku
 npm run migrate
-npm run seed
+export SUPER_ADMIN_NAME="Super Admin"
+export SUPER_ADMIN_PHONE="081234567890"
+export SUPER_ADMIN_PASSWORD="passwordku123"
+npm run create-super-admin
 ```
 
 Atau langsung dari folder server:
@@ -93,7 +96,10 @@ Atau langsung dari folder server:
 ```bash
 cd /var/www/tabunganku/server
 npm run migrate
-npm run seed
+export SUPER_ADMIN_NAME="Super Admin"
+export SUPER_ADMIN_PHONE="081234567890"
+export SUPER_ADMIN_PASSWORD="passwordku123"
+npm run create-super-admin
 ```
 
 ## 8. Build frontend
@@ -207,4 +213,5 @@ sudo systemctl reload nginx
 - Port backend tetap `4719`.
 - Nama proses PM2 harus `tabunganku-api`.
 - Domain production harus `tabunganku.alus.my.id`.
-- Jika ingin reset database production, jalankan ulang `npm run seed` dengan hati-hati karena seed ini menulis ulang data demo.
+- `npm run create-super-admin` aman untuk production karena tidak mereset database dan tidak menghapus data yang sudah ada.
+- Jangan jalankan `npm run seed` di production kecuali memang ingin menghapus dan mengisi ulang seluruh data demo.

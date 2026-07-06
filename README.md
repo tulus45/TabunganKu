@@ -56,6 +56,8 @@ npm run seed
 
 Perhatian: `npm run seed` hanya untuk demo lokal. Script ini akan menghapus seluruh data pada database aktif lalu mengisi ulang akun demo, 6 kelas, 60 siswa, dan wali murid untuk setiap siswa.
 
+Untuk bootstrap super admin tanpa mereset database, set `SUPER_ADMIN_NAME`, `SUPER_ADMIN_PHONE`, dan `SUPER_ADMIN_PASSWORD`, lalu jalankan `npm run create-super-admin`.
+
 5. Jalankan frontend dan backend bersamaan:
 
 ```bash
@@ -72,6 +74,7 @@ npm run build
 npm start
 npm run migrate
 npm run seed
+npm run create-super-admin
 ```
 
 ## Akun Seed Awal
