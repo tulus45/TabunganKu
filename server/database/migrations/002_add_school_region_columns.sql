@@ -1,0 +1,2 @@
+ALTER TABLE schools ADD COLUMN province TEXT;
+ALTER TABLE schools ADD COLUMN regency TEXT;
